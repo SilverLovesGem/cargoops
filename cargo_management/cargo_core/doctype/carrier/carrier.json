@@ -1,0 +1,89 @@
+{
+ "actions": [],
+ "allow_copy": 1,
+ "autoname": "prompt",
+ "creation": "2026-01-18 18:11:37.995926",
+ "default_view": "List",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "api",
+  "column_break_regex",
+  "regex",
+  "regex_notes",
+  "section_break_urls",
+  "tracking_urls"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "description": "External API used for automated tracking updates (if applicable)",
+   "fieldname": "api",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tracking API",
+   "length": 10,
+   "options": "\n17Track\nAfterShip\nEasyPost"
+  },
+  {
+   "fieldname": "tracking_urls",
+   "fieldtype": "Table",
+   "label": "Tracking URLs",
+   "options": "Carrier Tracking URL"
+  },
+  {
+   "bold": 1,
+   "description": "Regular expression used to detect the carrier from a tracking number",
+   "fieldname": "regex",
+   "fieldtype": "Code",
+   "in_list_view": 1,
+   "label": "Regex",
+   "max_height": "70px",
+   "options": "JS"
+  },
+  {
+   "fieldname": "column_break_regex",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_urls",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "regex_notes",
+   "fieldtype": "Markdown Editor",
+   "label": "Regex Notes",
+   "max_height": "120px"
+  }
+ ],
+ "force_re_route_to_default_view": 1,
+ "link_display_mode": "Select",
+ "links": [
+  {
+   "link_doctype": "Parcel",
+   "link_fieldname": "carrier"
+  }
+ ],
+ "modified": "2026-11-17 10:07:50.275790",
+ "modified_by": "Administrator",
+ "module": "Cargo Core",
+ "name": "Carrier",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "read_only": 1,
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

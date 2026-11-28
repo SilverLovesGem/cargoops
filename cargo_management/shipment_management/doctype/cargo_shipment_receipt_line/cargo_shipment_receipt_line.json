@@ -1,0 +1,226 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2020-11-03 17:04:43.949612",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_bhmz",
+  "content",
+  "column_break_5",
+  "customer",
+  "customer_name",
+  "item_code",
+  "gross_weight",
+  "billable_qty_or_weight",
+  "section_break_wljv",
+  "column_break_lraq",
+  "parcel",
+  "parcel_2",
+  "carrier_est_weight",
+  "column_break_yudf",
+  "transportation",
+  "assisted_purchase",
+  "shipper",
+  "section_break_7",
+  "sales_invoice",
+  "column_break_9",
+  "warehouse_receipt",
+  "column_break_12",
+  "item_price"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "columns": 2,
+   "fetch_from": "customer.customer_name",
+   "fetch_if_empty": 1,
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Customer Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Text Editor",
+   "in_list_view": 1,
+   "label": "Content",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 2,
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item Code",
+   "link_filters": "[[\"Item\",\"item_name\",\"not like\",\"%ASIS%\"],[\"Item\",\"has_variants\",\"=\",0],[\"Item\",\"disabled\",\"=\",0]]",
+   "options": "Item"
+  },
+  {
+   "bold": 1,
+   "columns": 1,
+   "description": "Gross weight of the parcel",
+   "fieldname": "gross_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Gross Weight",
+   "non_negative": 1
+  },
+  {
+   "collapsible": 1,
+   "collapsible_depends_on": "sales_invoice",
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fetch_from": "custom_parcel.customer",
+   "fetch_if_empty": 1,
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_global_search": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "search_index": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice"
+  },
+  {
+   "bold": 1,
+   "columns": 1,
+   "description": "Weight of the parcel as measured by the carrier (if available).",
+   "fetch_from": "parcel.carrier_est_weight",
+   "fieldname": "carrier_est_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Carrier Weight (lb)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "item_price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Item Price",
+   "non_negative": 1,
+   "options": "USD"
+  },
+  {
+   "description": "Quantity or Weight in Pounds.",
+   "fieldname": "billable_qty_or_weight",
+   "fieldtype": "Float",
+   "hidden": 1,
+   "label": "Billable Quantity"
+  },
+  {
+   "bold": 1,
+   "fetch_from": "parcel.warehouse_receipt",
+   "fieldname": "warehouse_receipt",
+   "fieldtype": "Link",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Warehouse Receipt",
+   "options": "Warehouse Receipt",
+   "sticky": 1
+  },
+  {
+   "bold": 1,
+   "fetch_from": "parcel.transportation",
+   "fieldname": "transportation",
+   "fieldtype": "Select",
+   "label": "Transportation",
+   "options": "Air\nSea",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval: doc.assisted_purchase == true;",
+   "fetch_from": "parcel.assisted_purchase",
+   "fieldname": "assisted_purchase",
+   "fieldtype": "Check",
+   "label": "Assisted Purchase",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "parcel.shipper",
+   "fieldname": "shipper",
+   "fieldtype": "Link",
+   "label": "Shipper",
+   "options": "Brand",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_wljv",
+   "fieldtype": "Section Break",
+   "hide_border": 1
+  },
+  {
+   "fieldname": "column_break_yudf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_bhmz",
+   "fieldtype": "Section Break",
+   "hide_border": 1
+  },
+  {
+   "fieldname": "column_break_lraq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "parcel",
+   "fieldtype": "Link",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Parcel",
+   "link_filters": "[[\"Parcel\",\"status\",\"not in\",[\"In Customs\",\"Sorting\",\"For Delivery or Pickup\",\"Finished\"]]]",
+   "options": "Parcel",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "depends_on": "eval: doc.parcel != doc.parcel_2;",
+   "fetch_from": "parcel.tracking_number",
+   "fieldname": "parcel_2",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Parcel 2",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-06-03 18:13:05.714862",
+ "modified_by": "Administrator",
+ "module": "Shipment Management",
+ "name": "Cargo Shipment Receipt Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
